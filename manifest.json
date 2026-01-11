@@ -1,0 +1,9 @@
+{
+  "name": "المحاسب الذكي",
+  "short_name": "المحاسب",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/1043/1043432.png", "sizes": "512x512", "type": "image/png" }]
+}

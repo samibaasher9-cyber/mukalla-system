@@ -1,0 +1,64 @@
+<link rel="manifest" href="manifest.json">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاسب الذكي - PWA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+</head>
+<body>
+
+    <nav class="main-nav">
+        <button onclick="showTab('transactions')">➕ عملية</button>
+        <button onclick="showTab('statement')">📋 كشف</button>
+        <button onclick="showTab('edit')">⚙️ الإدارة</button>
+        <div id="syncStatus" class="sync-indicator online">🌐 متصل</div>
+    </nav>
+
+    <main class="container">
+        <section id="transactions" class="tab-content active">
+            <div class="card">
+                <h2>تسجيل عملية</h2>
+                <form id="transactionForm">
+                    <input type="tel" id="phone" placeholder="رقم هاتف العميل" required>
+                    <div id="customerInfoDisplay" class="info-box" style="display:none">
+                        <p>العميل: <strong id="displayName"></strong></p>
+                        <p>الرصيد: <span id="displayBalance">0</span></p>
+                    </div>
+                    <select id="operationType">
+                        <option value="cash">شحن نقدي</option>
+                        <option value="credit">آجل</option>
+                        <option value="payment">سداد مبلغ</option>
+                    </select>
+                    <input type="number" id="totalAmount" placeholder="المبلغ">
+                    <button type="submit" class="btn btn-primary">حفظ (أونلاين/أوفلاين)</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="edit" class="tab-content">
+            <div class="card">
+                <h2>إدارة السجلات</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>العميل</th>
+                                <th>المبلغ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
